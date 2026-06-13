@@ -45,7 +45,7 @@ export default function SoldeCardDynamic() {
         </div>
 
         <div className="mb-5">
-          <p className="text-blue-100 text-xs mb-1">Solde disponible</p>
+          <p className="text-blue-100 text-xs mb-1">Verfügbares Guthaben</p>
           <p className="text-4xl font-bold tracking-tight">
             {visible ? formatMontant(solde) : '•••••• €'}
           </p>
@@ -53,7 +53,7 @@ export default function SoldeCardDynamic() {
 
         <div className="flex items-center gap-2 bg-white/10 rounded-lg px-3 py-2 w-fit">
           <TrendingUp size={14} />
-          <span className="text-xs font-medium">+2 800,00 EUR ce mois</span>
+          <span className="text-xs font-medium">+2.800,00 EUR diesen Monat</span>
         </div>
       </div>
     </div>

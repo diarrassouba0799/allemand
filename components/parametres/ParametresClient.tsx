@@ -17,7 +17,7 @@ export default function ParametresClient() {
   const [prenom, setPrenom] = useState(user?.prenom || '')
   const [nom, setNom] = useState(user?.nom || '')
   const [email, setEmail] = useState(user?.email || '')
-  const [telephone, setTelephone] = useState('+33 6 12 34 56 78')
+  const [telephone, setTelephone] = useState('+49 151 12 34 56 78')
   const [saved, setSaved] = useState(false)
 
   const [notifVirement, setNotifVirement] = useState(true)
@@ -48,14 +48,14 @@ export default function ParametresClient() {
   function handleChangePass(e: React.FormEvent) {
     e.preventDefault()
     if (oldPass !== 'BNP2025!') {
-      setPassMsg('Mot de passe actuel incorrect')
+      setPassMsg('Aktuelles Passwort ist falsch')
       return
     }
     if (newPass.length < 8) {
-      setPassMsg('8 caractères minimum requis')
+      setPassMsg('Mindestens 8 Zeichen erforderlich')
       return
     }
-    setPassMsg('✓ Mot de passe mis à jour')
+    setPassMsg('✓ Passwort erfolgreich geändert')
     setOldPass('')
     setNewPass('')
     setTimeout(() => setPassMsg(''), 3000)
@@ -85,9 +85,9 @@ export default function ParametresClient() {
   return (
     <div className="space-y-6 pb-24">
 
-      {/* Photo de profil */}
+      {/* Profilbild */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-        <h2 className="font-semibold text-gray-900 mb-5">Photo de profil</h2>
+        <h2 className="font-semibold text-gray-900 mb-5">Profilbild</h2>
         <div className="flex items-center gap-5">
           <div className="relative">
             <div className="w-20 h-20 rounded-full overflow-hidden bg-[#009B4E]/10 flex items-center justify-center">
@@ -110,12 +110,12 @@ export default function ParametresClient() {
             <p className="text-sm font-medium text-gray-900">
               {user?.prenom} {user?.nom}
             </p>
-            <p className="text-xs text-gray-400 mt-0.5">JPG, PNG — max 5 Mo</p>
+            <p className="text-xs text-gray-400 mt-0.5">JPG, PNG — max 5 MB</p>
             <button
               onClick={() => fileRef.current?.click()}
               className="text-xs text-[#009B4E] hover:underline mt-1.5 block"
             >
-              Changer la photo
+              Foto ändern
             </button>
           </div>
           <input
@@ -128,32 +128,32 @@ export default function ParametresClient() {
         </div>
       </div>
 
-      {/* Informations personnelles */}
+      {/* Persönliche Daten */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-        <h2 className="font-semibold text-gray-900 mb-5">Informations personnelles</h2>
+        <h2 className="font-semibold text-gray-900 mb-5">Persönliche Daten</h2>
         <form onSubmit={handleSaveProfil} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <Input
-              label="Prénom"
+              label="Vorname"
               value={prenom}
               onChange={(e) => setPrenom(e.target.value)}
               icon={<User size={15} />}
             />
             <Input
-              label="Nom"
+              label="Nachname"
               value={nom}
               onChange={(e) => setNom(e.target.value)}
             />
           </div>
           <Input
-            label="Adresse e-mail"
+            label="E-Mail-Adresse"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             icon={<Mail size={15} />}
           />
           <Input
-            label="Téléphone"
+            label="Telefonnummer"
             type="tel"
             value={telephone}
             onChange={(e) => setTelephone(e.target.value)}
@@ -161,21 +161,21 @@ export default function ParametresClient() {
           />
           <Button type="submit" size="md">
             {saved
-              ? <><Check size={15} className="mr-1.5" /> Sauvegardé</>
-              : 'Enregistrer les modifications'
+              ? <><Check size={15} className="mr-1.5" /> Gespeichert</>
+              : 'Änderungen speichern'
             }
           </Button>
         </form>
       </div>
 
-      {/* Sécurité */}
+      {/* Sicherheit */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-        <h2 className="font-semibold text-gray-900 mb-1">Sécurité</h2>
-        <p className="text-xs text-gray-400 mb-5">Changez votre mot de passe régulièrement</p>
+        <h2 className="font-semibold text-gray-900 mb-1">Sicherheit</h2>
+        <p className="text-xs text-gray-400 mb-5">Ändern Sie Ihr Passwort regelmäßig</p>
         <form onSubmit={handleChangePass} className="space-y-4">
           <div className="relative">
             <Input
-              label="Mot de passe actuel"
+              label="Aktuelles Passwort"
               type={showOldPass ? 'text' : 'password'}
               value={oldPass}
               onChange={(e) => setOldPass(e.target.value)}
@@ -191,7 +191,7 @@ export default function ParametresClient() {
           </div>
           <div className="relative">
             <Input
-              label="Nouveau mot de passe"
+              label="Neues Passwort"
               type={showNewPass ? 'text' : 'password'}
               value={newPass}
               onChange={(e) => setNewPass(e.target.value)}
@@ -215,34 +215,34 @@ export default function ParametresClient() {
             </p>
           )}
           <Button type="submit" variant="secondary">
-            Changer le mot de passe
+            Passwort ändern
           </Button>
         </form>
       </div>
 
-      {/* Notifications */}
+      {/* Benachrichtigungen */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
         <h2 className="font-semibold text-gray-900 mb-5">
           <Bell size={16} className="inline mr-2 text-gray-500" />
-          Notifications
+          Benachrichtigungen
         </h2>
         <div className="space-y-4">
           {[
             {
-              label: 'Alertes virements',
-              desc: 'Notifié à chaque virement effectué',
+              label: 'Überweisungsbenachrichtigungen',
+              desc: 'Benachrichtigung bei jeder Überweisung',
               value: notifVirement,
               onChange: () => setNotifVirement(!notifVirement),
             },
             {
-              label: 'Alertes de connexion',
-              desc: "Notifié lors d'une nouvelle connexion",
+              label: 'Anmeldebenachrichtigungen',
+              desc: 'Benachrichtigung bei einer neuen Anmeldung',
               value: notifConnexion,
               onChange: () => setNotifConnexion(!notifConnexion),
             },
             {
-              label: 'Offres et promotions',
-              desc: 'Recevoir les offres BNP Paribas',
+              label: 'Angebote und Aktionen',
+              desc: 'Volksbank-Angebote erhalten',
               value: notifPromo,
               onChange: () => setNotifPromo(!notifPromo),
             },
@@ -261,15 +261,15 @@ export default function ParametresClient() {
         </div>
       </div>
 
-      {/* Déconnexion */}
+      {/* Abmelden */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-        <h2 className="font-semibold text-gray-900 mb-1">Session</h2>
+        <h2 className="font-semibold text-gray-900 mb-1">Sitzung</h2>
         <p className="text-xs text-gray-400 mb-4">
-          Connecté en tant que <strong>{user?.email}</strong>
+          Angemeldet als <strong>{user?.email}</strong>
         </p>
         <Button variant="danger" onClick={handleLogout} className="w-full">
           <LogOut size={16} className="mr-2" />
-          Se déconnecter
+          Abmelden
         </Button>
       </div>
 

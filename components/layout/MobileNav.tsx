@@ -8,13 +8,12 @@ import {
 import { cn } from '@/lib/utils'
 
 const navItems = [
-  { href: '/dashboard', label: 'Accueil', icon: LayoutDashboard },
-  { href: '/transactions', label: 'Mouvements', icon: ArrowLeftRight },
-  { href: '/virements', label: 'Virement', icon: Send },
-  { href: '/cartes', label: 'Cartes', icon: CreditCard },
-  { href: '/parametres', label: 'Profil', icon: Settings },
+  { href: '/dashboard', label: 'Übersicht', icon: LayoutDashboard },
+  { href: '/transactions', label: 'Transaktionen', icon: ArrowLeftRight },
+  { href: '/virements', label: 'Überweisungen', icon: Send },
+  { href: '/cartes', label: 'Meine Karten', icon: CreditCard },
+  { href: '/parametres', label: 'Einstellungen', icon: Settings },
 ]
-
 export default function MobileNav() {
   const pathname = usePathname()
 

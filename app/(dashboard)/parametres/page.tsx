@@ -4,7 +4,7 @@ import ParametresClient from '@/components/parametres/ParametresClient'
 export default function ParametresPage() {
   return (
     <div>
-      <Topbar title="Parametres" />
+      <Topbar title="Einstellungen" />
       <div className="p-6 max-w-2xl mx-auto">
         <ParametresClient />
       </div>

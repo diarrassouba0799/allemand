@@ -4,7 +4,7 @@ import TransactionList from '@/components/transactions/TransactionList'
 export default function TransactionsPage() {
   return (
     <div>
-      <Topbar title="Historique des operations" />
+      <Topbar title="Operationsverlauf" />
       <div className="p-6 max-w-4xl mx-auto">
         <TransactionList />
       </div>

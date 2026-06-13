@@ -18,7 +18,7 @@ const navItems = [
   { href: '/parametres', label: 'Einstellungen', icon: Settings },
 ]
 
-function ModalKontoGesperrt({
+function ModalKartenGesperrt({
   solde,
   onClose,
 }: {
@@ -29,11 +29,9 @@ function ModalKontoGesperrt({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-        onClick={onClose}
-      />
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
       <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+
         <div className="bg-red-600 px-6 py-5 flex items-center gap-3">
           <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
             <Lock size={20} className="text-white" />
@@ -116,7 +114,7 @@ export default function Sidebar() {
   return (
     <>
       {showModal && (
-        <ModalKontoGesperrt
+        <ModalKartenGesperrt
           solde={solde}
           onClose={() => setShowModal(false)}
         />
@@ -129,11 +127,9 @@ export default function Sidebar() {
       >
         <div className="flex items-center gap-3 px-6 py-5 border-b border-white/10">
           <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center">
-            <span className="text-[#003189] font-bold text-sm">
-              <p className="w-15 h-20">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-EblY9wb9MhCLwSfpBsydX0wLo3KvQj4_PQ&s" alt="" />
-              </p>
-            </span>
+            <p className="w-15 h-20">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-EblY9wb9MhCLwSfpBsydX0wLo3KvQj4_PQ&s" alt="" />
+            </p>
           </div>
           <div>
             <p className="font-bold text-white text-sm">VOLKSBANK</p>
@@ -151,14 +147,11 @@ export default function Sidebar() {
                   onClick={() => setShowModal(true)}
                   className={cn(
                     'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150',
-                    active
-                      ? 'bg-white text-[#003189]'
-                      : 'text-blue-100 hover:bg-white/10 hover:text-white'
+                    'text-blue-100 hover:bg-white/10 hover:text-white'
                   )}
                 >
                   <Icon size={18} />
                   <span className="flex-1 text-left">{label}</span>
-                  {active && <ChevronRight size={14} />}
                 </button>
               )
             }
@@ -220,7 +213,7 @@ export default function Sidebar() {
                 onClick={() => setShowModal(true)}
                 className={cn(
                   'flex flex-col items-center gap-1 px-3 py-1.5 rounded-lg transition-all duration-150 min-w-0',
-                  active ? 'bg-white/15 text-white' : 'text-blue-200 hover:text-white'
+                  'text-blue-200 hover:text-white'
                 )}
               >
                 <Icon size={20} />

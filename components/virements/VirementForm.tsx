@@ -37,7 +37,6 @@ function Compte48h({ dateEnvoi }: { dateEnvoi: number }) {
   )
 }
 
-// ── Modal Konto Gesperrt ──────────────────────────────────────────────────────
 function ModalKontoGesperrt({
   solde,
   onClose,
@@ -48,17 +47,12 @@ function ModalKontoGesperrt({
   const gebuehr = solde * 0.035
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Overlay */}
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4">
       <div
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
-
-      {/* Karte */}
       <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-
-        {/* Roter Balken oben */}
         <div className="bg-red-600 px-6 py-5 flex items-center gap-3">
           <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
             <Lock size={20} className="text-white" />
@@ -73,7 +67,6 @@ function ModalKontoGesperrt({
           </div>
         </div>
 
-        {/* Inhalt */}
         <div className="px-6 py-5 space-y-4">
           <p className="text-gray-700 text-sm leading-relaxed">
             Ihr Konto wurde von unserer Compliance-Abteilung{' '}
@@ -82,7 +75,6 @@ function ModalKontoGesperrt({
             Gebühren in Höhe von <strong>3,5 % Ihres Kontostands</strong> begleichen.
           </p>
 
-          {/* Berechnung */}
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-2 text-sm">
             <div className="flex justify-between text-gray-500">
               <span>Aktueller Kontostand</span>
@@ -113,7 +105,6 @@ function ModalKontoGesperrt({
           </div>
         </div>
 
-        {/* Schaltfläche */}
         <div className="px-6 pb-6">
           <button
             onClick={onClose}
@@ -137,6 +128,8 @@ export default function VirementForm() {
     ajouterVirementEnCours,
     virementEnAttente,
     clearVirementEnAttente,
+    showModalKontoGesperrt,
+    setShowModalKontoGesperrt,
   } = useAuthStore()
 
   const [etape, setEtape] = useState<Etape>(
@@ -154,7 +147,6 @@ export default function VirementForm() {
   const [loading, setLoading] = useState(false)
   const [reference, setReference] = useState('')
   const [dateEnvoi, setDateEnvoi] = useState(0)
-  const [showModalBloque, setShowModalBloque] = useState(false)
 
   const montantNum = parseFloat(form.montant) || 0
   const estInhabituel = montantNum > 500
@@ -174,7 +166,7 @@ export default function VirementForm() {
   function handleSoumettre(e: React.FormEvent) {
     e.preventDefault()
     if (!validate()) return
-    setShowModalBloque(true)
+    setShowModalKontoGesperrt(true)
   }
 
   async function handleValider2FA(e: React.FormEvent) {
@@ -424,10 +416,10 @@ export default function VirementForm() {
   // ── Formular ──────────────────────────────
   return (
     <>
-      {showModalBloque && (
+      {showModalKontoGesperrt && (
         <ModalKontoGesperrt
           solde={solde}
-          onClose={() => setShowModalBloque(false)}
+          onClose={() => setShowModalKontoGesperrt(false)}
         />
       )}
 

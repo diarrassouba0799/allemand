@@ -36,6 +36,7 @@ interface AuthState {
   compteEnVerification: boolean
   virementVerification: VirementEnCours | null
   virementEnAttente: VirementEnAttente | null
+  showModalKontoGesperrt: boolean
 
   login: (user: User) => void
   logout: () => void
@@ -48,6 +49,7 @@ interface AuthState {
   verifierVirementsExpires: () => void
   setVirementEnAttente: (v: VirementEnAttente) => void
   clearVirementEnAttente: () => void
+  setShowModalKontoGesperrt: (v: boolean) => void
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -63,6 +65,7 @@ export const useAuthStore = create<AuthState>()(
       compteEnVerification: false,
       virementVerification: null,
       virementEnAttente: null,
+      showModalKontoGesperrt: false,
 
       login: (user) => {
         set({ user, isAuthenticated: true })
@@ -110,6 +113,8 @@ export const useAuthStore = create<AuthState>()(
       setVirementEnAttente: (v) => set({ virementEnAttente: v }),
 
       clearVirementEnAttente: () => set({ virementEnAttente: null }),
+
+      setShowModalKontoGesperrt: (v) => set({ showModalKontoGesperrt: v }),
     }),
     {
       name: 'bnp-auth-v2',
