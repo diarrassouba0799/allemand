@@ -72,9 +72,9 @@ function LogoLaBanquePostale({ dark = false }: { dark?: boolean }) {
         <path d="M12 4 L19 8 L19 16 L12 20 L5 16 L5 8 Z" fill="none" stroke={color} strokeWidth="1.5"/>
       </svg>
       <div className="leading-tight">
-        <p className="text-[9px] font-bold tracking-wider" style={{ color }}>LA</p>
-        <p className="text-[9px] font-bold tracking-wider" style={{ color }}>BANQUE</p>
-        <p className="text-[9px] font-bold tracking-wider" style={{ color }}>POSTALE</p>
+        <p className="text-[9px] font-bold tracking-wider" style={{ color }}></p>
+        <p className="text-[9px] font-bold tracking-wider" style={{ color }}>VOLKSBANK</p>
+        <p className="text-[9px] font-bold tracking-wider" style={{ color }}></p>
       </div>
     </div>
   )
