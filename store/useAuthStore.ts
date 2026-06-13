@@ -18,6 +18,13 @@ interface VirementEnCours {
   dateCreditPrevue: number
 }
 
+interface VirementEnAttente {
+  beneficiaire: string
+  iban: string
+  montant: string
+  motif: string
+}
+
 interface AuthState {
   user: User | null
   isAuthenticated: boolean
@@ -28,6 +35,7 @@ interface AuthState {
   virementsEnCours: VirementEnCours[]
   compteEnVerification: boolean
   virementVerification: VirementEnCours | null
+  virementEnAttente: VirementEnAttente | null
 
   login: (user: User) => void
   logout: () => void
@@ -38,6 +46,8 @@ interface AuthState {
   ajouterTransaction: (t: Transaction) => void
   ajouterVirementEnCours: (v: VirementEnCours) => void
   verifierVirementsExpires: () => void
+  setVirementEnAttente: (v: VirementEnAttente) => void
+  clearVirementEnAttente: () => void
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -52,6 +62,7 @@ export const useAuthStore = create<AuthState>()(
       virementsEnCours: [],
       compteEnVerification: false,
       virementVerification: null,
+      virementEnAttente: null,
 
       login: (user) => {
         set({ user, isAuthenticated: true })
@@ -62,6 +73,7 @@ export const useAuthStore = create<AuthState>()(
         user: null,
         isAuthenticated: false,
         alerteSecurite: null,
+        virementEnAttente: null,
       }),
 
       retirerMontant: (montant) =>
@@ -94,9 +106,13 @@ export const useAuthStore = create<AuthState>()(
           })
         }
       },
+
+      setVirementEnAttente: (v) => set({ virementEnAttente: v }),
+
+      clearVirementEnAttente: () => set({ virementEnAttente: null }),
     }),
     {
-      name: 'bnp-auth-v2', // ← clé différente, repart proprement
+      name: 'bnp-auth-v2',
     }
   )
 )

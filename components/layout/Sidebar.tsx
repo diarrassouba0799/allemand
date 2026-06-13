@@ -9,11 +9,11 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { cn } from '@/lib/utils'
 
 const navItems = [
-  { href: '/dashboard', label: 'Tableau de bord', icon: LayoutDashboard },
-  { href: '/transactions', label: 'Transactions', icon: ArrowLeftRight },
-  { href: '/virements', label: 'Virements', icon: Send },
-  { href: '/cartes', label: 'Mes cartes', icon: CreditCard },
-  { href: '/parametres', label: 'Parametres', icon: Settings },
+  { href: '/dashboard', label: 'Übersicht', icon: LayoutDashboard },
+  { href: '/transactions', label: 'Transaktionen', icon: ArrowLeftRight },
+  { href: '/virements', label: 'Überweisungen', icon: Send },
+  { href: '/cartes', label: 'Meine Karten', icon: CreditCard },
+  { href: '/parametres', label: 'Einstellungen', icon: Settings },
 ]
 
 export default function Sidebar() {
@@ -35,12 +35,12 @@ export default function Sidebar() {
       <div className="flex items-center gap-3 px-6 py-5 border-b border-white/10">
         <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center">
           <span className="text-[#003189] font-bold text-sm">
-            <p className="w-15 h-11"><img src="https://upload.wikimedia.org/wikipedia/fr/thumb/d/d4/Logo_La_Banque_postale_2022.svg/1280px-Logo_La_Banque_postale_2022.svg.png" alt="" /></p>
+            <p className="w-15 h-20"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-EblY9wb9MhCLwSfpBsydX0wLo3KvQj4_PQ&s" alt="" /></p>
           </span>
         </div>
         <div>
-          <p className="font-bold text-white text-sm">La banque postale</p>
-          <p className="text-xs text-blue-200">Banque en ligne</p>
+          <p className="font-bold text-white text-sm">VOLKSBANK</p>
+          <p className="text-xs text-blue-200">Online-Banking</p>
         </div>
       </div>
 
@@ -67,7 +67,7 @@ export default function Sidebar() {
         })}
       </nav>
 
-      {/* Profil + Déconnexion */}
+      {/* Profil + Abmelden */}
       <div className="px-3 py-4 border-t border-white/10 space-y-1">
         <div className="flex items-center gap-3 px-3 py-2.5">
           <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
@@ -87,7 +87,7 @@ export default function Sidebar() {
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-red-300 hover:bg-red-500/10 hover:text-red-200 transition-colors"
         >
           <LogOut size={18} />
-          Deconnexion
+          Abmelden
         </button>
       </div>
     </aside>

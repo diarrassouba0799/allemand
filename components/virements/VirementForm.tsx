@@ -44,15 +44,22 @@ export default function VirementForm() {
     setAlerteSecurite,
     ajouterTransaction,
     ajouterVirementEnCours,
+    virementEnAttente,       // { beneficiaire, iban, montant, motif } | null
+    clearVirementEnAttente,  // () => void
   } = useAuthStore()
 
-  const [etape, setEtape] = useState<Etape>('formulaire')
+  // Si un virement est en attente de validation (déclenché depuis la connexion),
+  // on démarre directement à l'étape 2FA avec les données pré-remplies
+  const [etape, setEtape] = useState<Etape>(
+    virementEnAttente ? '2fa' : 'formulaire'
+  )
   const [form, setForm] = useState({
-    beneficiaire: '',
-    iban: '',
-    montant: '',
-    motif: '',
+    beneficiaire: virementEnAttente?.beneficiaire ?? '',
+    iban:         virementEnAttente?.iban         ?? '',
+    montant:      virementEnAttente?.montant       ?? '',
+    motif:        virementEnAttente?.motif         ?? '',
   })
+
   const [code2fa, setCode2fa] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(false)
@@ -123,6 +130,9 @@ export default function VirementForm() {
         beneficiaire: form.beneficiaire,
       })
     }
+
+    // On nettoie le virement en attente dans le store
+    clearVirementEnAttente?.()
 
     setReference(ref)
     setDateEnvoi(maintenant)
@@ -262,7 +272,6 @@ export default function VirementForm() {
             Retour
           </button>
         </form>
-
       </div>
     )
   }
@@ -340,14 +349,14 @@ export default function VirementForm() {
           label="Nom du beneficiaire"
           placeholder="Jean Martin"
           value={form.beneficiaire}
-          onChange={(e) => setForm({ ...form, beneficiaire: e.target.value })}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, beneficiaire: e.target.value })}
           error={errors.beneficiaire}
         />
         <Input
           label="IBAN"
           placeholder="FR76 3000 4028 3798 ..."
           value={form.iban}
-          onChange={(e) => setForm({ ...form, iban: e.target.value })}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, iban: e.target.value })}
           error={errors.iban}
         />
         <Input
@@ -357,14 +366,14 @@ export default function VirementForm() {
           min="0.01"
           step="0.01"
           value={form.montant}
-          onChange={(e) => setForm({ ...form, montant: e.target.value })}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, montant: e.target.value })}
           error={errors.montant}
         />
         <Input
           label="Motif (facultatif)"
           placeholder="Remboursement restaurant..."
           value={form.motif}
-          onChange={(e) => setForm({ ...form, motif: e.target.value })}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, motif: e.target.value })}
         />
         <div className="flex gap-2 bg-blue-50 border border-blue-100 rounded-lg p-3">
           <AlertCircle size={15} className="text-[#003189] flex-shrink-0 mt-0.5" />

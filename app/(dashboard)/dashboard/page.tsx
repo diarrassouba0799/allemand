@@ -7,21 +7,21 @@ import { Send, PiggyBank, FileText, HelpCircle } from 'lucide-react'
 import Link from 'next/link'
 
 const actions = [
-  { label: 'Virer', icon: Send, href: '/virements', color: 'bg-blue-50 text-blue-600' },
-  { label: 'Epargner', icon: PiggyBank, href: '/dashboard', color: 'bg-purple-50 text-purple-600' },
-  { label: 'Releves', icon: FileText, href: '/transactions', color: 'bg-amber-50 text-amber-600' },
-  { label: 'Aide', icon: HelpCircle, href: '/dashboard', color: 'bg-gray-100 text-gray-600' },
+  { label: 'Überweisen', icon: Send, href: '/virements', color: 'bg-blue-50 text-blue-600' },
+  { label: 'Sparen', icon: PiggyBank, href: '/dashboard', color: 'bg-purple-50 text-purple-600' },
+  { label: 'Kontoauszüge', icon: FileText, href: '/transactions', color: 'bg-amber-50 text-amber-600' },
+  { label: 'Hilfe', icon: HelpCircle, href: '/dashboard', color: 'bg-gray-100 text-gray-600' },
 ]
 
 export default function DashboardPage() {
   return (
     <div>
-      <Topbar title="Bonjour, Christian Durand" />
+      <Topbar title="Guten Tag, Hint Sarah" />
       <div className="p-6 max-w-4xl mx-auto space-y-5">
         <AlerteSecurite />
         <SoldeCardDynamic />
         <div>
-          <h2 className="text-sm font-semibold text-gray-700 mb-3">Actions rapides</h2>
+          <h2 className="text-sm font-semibold text-gray-700 mb-3">Schnellaktionen</h2>
           <div className="grid grid-cols-4 gap-3">
             {actions.map(({ label, icon: Icon, href, color }) => (
               <Link
