@@ -31,17 +31,17 @@ export default function TransactionList() {
     const v = virementsEnCours.find((v) => v.id === transactionId)
     if (!v) return ''
     const restant = v.dateCreditPrevue - Date.now()
-    if (restant <= 0) return 'Crédité'
+    if (restant <= 0) return 'Gutgeschrieben'
     const h = Math.floor(restant / (1000 * 60 * 60))
     const m = Math.floor((restant % (1000 * 60 * 60)) / (1000 * 60))
-    return `Crédit dans ${h}h ${m}m`
+    return `Gutschrift in ${h}h ${m}m`
   }
 
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row gap-3">
         <Input
-          placeholder="Rechercher une opération..."
+          placeholder="Vorgang suchen..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           icon={<Search size={16} />}
@@ -58,7 +58,7 @@ export default function TransactionList() {
                   : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
               }`}
             >
-              {f === 'tous' ? 'Tous' : f === 'debit' ? 'Débits' : 'Crédits'}
+              {f === 'tous' ? 'Alle' : f === 'debit' ? 'Abbuchungen' : 'Gutschriften'}
             </button>
           ))}
         </div>
@@ -67,7 +67,7 @@ export default function TransactionList() {
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
         <div className="divide-y divide-gray-50">
           {filtered.length === 0 ? (
-            <p className="text-center text-gray-400 py-12 text-sm">Aucune opération trouvée</p>
+            <p className="text-center text-gray-400 py-12 text-sm">Kein Vorgang gefunden</p>
           ) : (
             filtered.map((t) => {
               const enCours = isEnCours(t.id)
@@ -89,7 +89,7 @@ export default function TransactionList() {
                       {enCours && (
                         <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-700 text-[10px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0">
                           <Clock size={10} />
-                          EN COURS
+                          IN BEARBEITUNG
                         </span>
                       )}
                     </div>

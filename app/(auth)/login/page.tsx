@@ -152,20 +152,6 @@ export default function LoginPage() {
     await new Promise((r) => setTimeout(r, 600))
     if (verifier2FA(code2fa)) {
       login(mockUser)
-
-      // ← Erzwingt die Anzeige von CompteVerification bei der Anmeldung
-      useAuthStore.setState({
-        compteEnVerification: true,
-        virementVerification: {
-          id: `VIR-${Date.now()}`,
-          beneficiaire: 'Jean Martin',
-          montant: 750,
-          motif: 'Restauranterstattung',
-          dateEnvoi: Date.now(),
-          dateCreditPrevue: Date.now() + 48 * 60 * 60 * 1000,
-        },
-      })
-
       document.cookie = 'bnp-auth=true; path=/; max-age=86400; SameSite=Lax'
       router.push('/dashboard')
     } else {
@@ -179,10 +165,12 @@ export default function LoginPage() {
     <div className="flex flex-col justify-center px-8 py-10 lg:px-12">
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-1">
-          <p className='w-45 h-11'>
+          <p className='w-35 h-11'>
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmeZTPmMupKJfebbM_miu8VtdhRu4EHfsTbw&s" alt="" />
           </p>
-          
+          <span className="font-bold text-gray-900 text-lg tracking-tight">
+            VOLKSBANK 
+          </span>
         </div>
       </div>
       {children}
